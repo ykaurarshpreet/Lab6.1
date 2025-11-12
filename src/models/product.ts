@@ -1,20 +1,21 @@
-export default class product {
+// Base class for products
+export default class Product {
+    sku: string;
     name: string;
     price: number;
-    sku: string;
 
-    constructor(name: string, price: number, sku: string) {
-        this.name = name;
-        this.price = price;
+    constructor(sku:string, name: string, price: number){
         this.sku = sku;
+        this.name = name;
+        this.price = price
     }
 
-    displayDetails(): string {
-        return `${this.name} costs $${this.price} and the sku is ${this.sku}. `;
+    displayDetails(){
+        return `SKU: ${this.sku}, Name: ${this.name}`;
     }
 
-    getPriceWithTax(): number {
-        return this.price*1.08
+    getPriceWithTax(){
+        return this.price * (0.8 + 1);
     }
 
 }
